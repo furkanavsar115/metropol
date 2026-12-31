@@ -1,0 +1,16 @@
+{
+  "name": "uygulama-adi",
+  "version": "1.0.0",
+  "description": "HTML tabanli Android APK projesi",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Statik HTML projesi hazir'"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
