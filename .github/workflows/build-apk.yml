@@ -68,6 +68,13 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Uygulama ikonunu ayarla
+        shell: bash
+        run: |
+          mkdir -p assets
+          cp icon.png assets/icon.png
+          npx --yes @capacitor/assets generate --android
+
       - name: Debug APK derle
         working-directory: android
         shell: bash
