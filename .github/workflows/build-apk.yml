@@ -1,0 +1,87 @@
+name: APK Oluştur
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js 20 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Android SDK hazırla
+        uses: android-actions/setup-android@v3
+
+      - name: Web dosyalarını www klasörüne topla
+        shell: bash
+        run: |
+          if [ ! -f "index.html" ]; then
+            echo "HATA: Ana dizinde index.html bulunamadi!"
+            exit 1
+          fi
+          rm -rf www
+          mkdir -p www
+          shopt -s nullglob
+          for f in *.html *.css *.webmanifest *.json *.png *.jpg *.jpeg *.svg *.webp *.ico *.mp3 *.wav *.ogg; do
+            case "$f" in
+              package.json|package-lock.json|capacitor.config.json|tsconfig.json|firebase.json|vercel.json) ;;
+              *) cp -f "$f" www/ ;;
+            esac
+          done
+          for f in *.js; do
+            case "$f" in
+              capacitor.config.js|vite.config.js|webpack.config.js) ;;
+              *) cp -f "$f" www/ ;;
+            esac
+          done
+          for d in assets images img css js icons audio fonts; do
+            if [ -d "$d" ]; then
+              cp -r "$d" www/
+            fi
+          done
+          echo "www klasörüne kopyalanan dosyalar:"
+          ls -la www
+
+      - name: Capacitor bağımlılıklarını kur
+        run: npm install --no-audit --no-fund
+
+      - name: Android projesini oluştur ve senkronize et
+        shell: bash
+        run: |
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+
+      - name: Debug APK derle
+        working-directory: android
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: APK dosyasını Artifacts olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: uygulama-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
