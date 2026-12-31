@@ -310,6 +310,7 @@ u{background:#dc2626;color:#fff;text-decoration:none;font-size:7px;font-weight:8
 .shapes{display:flex;flex-wrap:wrap;gap:4px}
 .shb{min-height:30px;padding:3px 7px;margin:0;font-size:11px;background:#102132;color:#f5e8c9;border:1px solid #d6ad6255;display:inline-flex;align-items:center;gap:3px;box-shadow:none}
 .shb.on{background:linear-gradient(135deg,#e5c27b,#b8893e);color:#172334;border-color:#fff}
+.shb .pw{width:15px;height:15px}
 .lg{display:block;width:min(60vw,280px,32vh);height:auto;border-radius:22px;box-shadow:0 10px 30px #000a;margin:0 auto}
 
 /* === 3D KART ÇEVİRME (Ayrık Sarıcı + GPU Hızlandırmalı) === */
@@ -549,11 +550,23 @@ const SHAPES=[
   {id:'pawn',n:'Piyon',p:'<circle cx="12" cy="6.5" r="4"/><path d="M7.5 21.5h9l-1.5-8.5c-.3-1.6-1.2-2.5-3-2.5s-2.7.9-3 2.5L7.5 21.5z"/><rect x="5" y="20.5" width="14" height="3" rx="1.2"/>'},
   {id:'knight',n:'At',p:'<path d="M6 21h12v-2.5l-2-1.5-1.5-6.5c2-1 3.5-2.5 3.5-4.5 0-2-1.5-3-3.5-3-1 0-1.8.4-2.5 1L9 2 8 6.5C6.8 8 6 10 6 12c0 2 1.2 3.3 2.8 4L7 18.5 6 21z"/>'},
   {id:'rook',n:'Kale',p:'<path d="M5 21.5h14v-3l-2-1V9.5l2-2V3.5h-3v2h-2.5v-2h-3v2H8v-2H5v4l2 2v8l-2 1v3z"/>'},
+  {id:'crown',n:'Taç',p:'<path d="M3 18.5L2 6.5l5.5 4.2L12 3.5l4.5 7.2L22 6.5l-1 12z"/><rect x="3" y="18.5" width="18" height="2.8" rx="1.2"/>'},
+  {id:'hat',n:'Şapka',p:'<rect x="2.5" y="17.5" width="19" height="3.2" rx="1.3"/><path d="M6 17.5L7.2 4.5h9.6L18 17.5z"/><rect x="6.6" y="13.2" width="10.8" height="2.2" fill="#fff"/>'},
+  {id:'car',n:'Araba',p:'<path d="M3 14l2-5.5A2 2 0 0 1 6.9 7h10.2A2 2 0 0 1 19 8.5L21 14v4.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V17H7v1.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V14z"/><circle cx="7" cy="14" r="1.4" fill="#fff"/><circle cx="17" cy="14" r="1.4" fill="#fff"/>'},
+  {id:'ship',n:'Gemi',p:'<path d="M3 15h18l-2.5 5.5h-13z"/><path d="M12 4v10M12 4l7 8h-7z"/><path d="M11 6l-5 6h5z"/>'},
+  {id:'plane',n:'Uçak',p:'<path d="M12 2c1.2 0 2 1.2 2 2.5V9l8 4.5v2l-8-2.3v4.3l2.5 1.8v1.5L12 19.8l-4.5 1v-1.5L10 17.5v-4.3L2 15.5v-2L10 9V4.5C10 3.2 10.8 2 12 2z"/>'},
   {id:'rocket',n:'Roket',p:'<path d="M12 2c3.5 3 5 7 5 11l2.5 3-3.5 1v2.5H8V17l-3.5-1L7 13c0-4 1.5-8 5-11z"/><circle cx="12" cy="11" r="2.2" fill="#fff"/>'},
+  {id:'ufo',n:'UFO',p:'<ellipse cx="12" cy="15.5" rx="9.5" ry="4"/><path d="M7 13c0-4 2.2-7 5-7s5 3 5 7z"/><circle cx="8" cy="16" r="1" fill="#fff"/><circle cx="12" cy="16.5" r="1" fill="#fff"/><circle cx="16" cy="16" r="1" fill="#fff"/>'},
+  {id:'shield',n:'Kalkan',p:'<path d="M12 2L4 5.5v6c0 5.2 3.4 9.5 8 11 4.6-1.5 8-5.8 8-11v-6L12 2z"/>'},
+  {id:'trophy',n:'Kupa',p:'<path d="M7 3h10v6a5 5 0 0 1-10 0V3z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M12 14v4m-4 3h8l-1-3H9l-1 3z"/>'},
+  {id:'heart',n:'Kalp',p:'<path d="M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0 1 12 6.8a4.8 4.8 0 0 1 8.5 3C20.5 15.8 12 21 12 21z"/>'},
+  {id:'bolt',n:'Şimşek',p:'<polygon points="13.5,2 4.5,13.5 11,13.5 9.5,22 19.5,10 12.5,10"/>'},
+  {id:'moon',n:'Hilal',p:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/>'},
+  {id:'flame',n:'Alev',p:'<path d="M12 2c1.5 3 5.5 6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.2 1-4 2.2-5.4-.1 1.4.4 2.4 1.3 2.9C9.5 7.8 10.5 4.5 12 2z"/>'},
+  {id:'tree',n:'Ağaç',p:'<polygon points="12,2 19,10 15.5,10 20.5,16.5 14,16.5 14,22 10,22 10,16.5 3.5,16.5 8.5,10 5,10"/>'},
   {id:'crystal',n:'Kristal',p:'<polygon points="12,1.5 19.5,9 16,22.5 8,22.5 4.5,9"/>'},
   {id:'diamond',n:'Elmas',p:'<polygon points="12,2 21,9 12,22.5 3,9"/>'},
   {id:'star',n:'Yıldız',p:'<polygon points="12,2 15,8.5 22,9.5 17,14.5 18.2,21.5 12,18 5.8,21.5 7,14.5 2,9.5 9,8.5"/>'},
-  {id:'ufo',n:'UFO',p:'<ellipse cx="12" cy="15.5" rx="9.5" ry="4"/><path d="M7 13c0-4 2.2-7 5-7s5 3 5 7z"/><circle cx="8" cy="16" r="1" fill="#fff"/><circle cx="12" cy="16.5" r="1" fill="#fff"/><circle cx="16" cy="16" r="1" fill="#fff"/>'},
   {id:'hex',n:'Altıgen',p:'<polygon points="12,2 20.5,7 20.5,17 12,22 3.5,17 3.5,7"/>'}
 ];
 const pSvg=(sh,col,num,glow)=>`<span class="pw${glow?' mv':''}"${glow?' style="filter:drop-shadow(0 0 6px #fff)"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="${col}" stroke="#fff" stroke-width="1.4" stroke-linejoin="round">${(SHAPES.find(x=>x.id==sh)||SHAPES[0]).p}</g>${num?`<text x="12" y="16.5" text-anchor="middle" fill="#fff" stroke="#000a" stroke-width=".6" font-size="8.5" font-weight="800" font-family="Nunito,sans-serif">${num}</text>`:''}</svg></span>`;
@@ -1625,7 +1638,7 @@ function exUI(){exGo(UI.ex2)}
 function ppUI(){ppay(UI.ppx)}
 
 function lobbyH(){
-  const prof=`<div class=pcfg style="width:min(92vw,430px)"><div class=pcfg-h>${pSvg(CFG[0].s,CFG[0].c,'')}<input value="${esc(CFG[0].n)}" oninput="CFG[0].n=this.value" placeholder="Adın"></div><div class=lbl>Renk</div><div class=swatches>${COLORS.map(co=>`<button type=button class="sw${CFG[0].c==co.hex?' on':''}" style="background:${co.hex}" onclick="CFG[0].c='${co.hex}';draw(true)"></button>`).join('')}</div><div class=lbl>Piyon</div><div class=shapes>${SHAPES.map(sh=>`<button type=button class="shb${CFG[0].s==sh.id?' on':''}" onclick="CFG[0].s='${sh.id}';draw(true)">${sh.n}</button>`).join('')}</div></div>`;
+  const prof=`<div class=pcfg style="width:min(92vw,430px)"><div class=pcfg-h>${pSvg(CFG[0].s,CFG[0].c,'')}<input value="${esc(CFG[0].n)}" oninput="CFG[0].n=this.value" placeholder="Adın"></div><div class=lbl>Renk</div><div class=swatches>${COLORS.map(co=>`<button type=button class="sw${CFG[0].c==co.hex?' on':''}" style="background:${co.hex}" onclick="CFG[0].c='${co.hex}';draw(true)"></button>`).join('')}</div><div class=lbl>Piyon</div><div class=shapes>${SHAPES.map(sh=>`<button type=button class="shb${CFG[0].s==sh.id?' on':''}" onclick="CFG[0].s='${sh.id}';draw(true)">${pSvg(sh.id,CFG[0].c,'')}${sh.n}</button>`).join('')}</div></div>`;
   const err=FBERR?`<div class="bn er" style="max-width:min(92vw,560px)">${esc(FBERR)}</div>`:'';
   if(OS=='lobby'){
     const v=LOB,seats=v?seatsOf(v):[];
@@ -2056,7 +2069,7 @@ function draw(noPub){
           <div class=lbl>Renk (10 Seçenek)</div>
           <div class=swatches>${COLORS.map(co=>`<button type=button class="sw${CFG[i].c==co.hex?' on':''}" title="${co.n}" style="background:${co.hex}" onclick="CFG[${i}].c='${co.hex}';draw(true)"></button>`).join('')}</div>
           <div class=lbl>Piyon Şekli</div>
-          <div class=shapes>${SHAPES.map(sh=>`<button type=button class="shb${CFG[i].s==sh.id?' on':''}" onclick="CFG[${i}].s='${sh.id}';draw(true)">${sh.n}</button>`).join('')}</div>
+          <div class=shapes>${SHAPES.map(sh=>`<button type=button class="shb${CFG[i].s==sh.id?' on':''}" onclick="CFG[${i}].s='${sh.id}';draw(true)">${pSvg(sh.id,CFG[i].c,'')}${sh.n}</button>`).join('')}</div>
         </div>`).join('')}
       </div>
       <div style="margin-top:6px">
