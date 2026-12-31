@@ -1,6 +1,6 @@
 {
-  "appId": "com.furkan.uygulamaadi",
-  "appName": "Uygulama Adı",
+  "appId": "com.furkan.metropol",
+  "appName": "Metropol",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
